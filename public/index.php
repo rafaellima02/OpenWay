@@ -7,6 +7,9 @@ declare(strict_types=1);
  * Rotas disponíveis:
  *   index.php?pagina=feedback/cadastro   -> tela de avaliação da rota
  *   index.php?pagina=feedback/salvar     -> recebe o envio do formulário (POST)
+ *   index.php?pagina=feedback/lista      -> tabela com os feedbacks e as fotos (só no localhost)
+ *   index.php?pagina=feedback/foto&arquivo=NOME -> mostra uma foto guardada (só no localhost)
+ *   index.php?pagina=feedback/editar&id=N -> edita nota, comentário e foto (só no localhost)
  */
 
 define('BASE_PATH', dirname(__DIR__));
@@ -41,6 +44,34 @@ switch ($pagina) {
 
     case 'feedback/salvar':
         (new FeedbackController())->salvar();
+        break;
+
+    case 'feedback/lista':
+        (new FeedbackController())->lista();
+        break;
+
+    case 'feedback/editar':
+        (new FeedbackController())->editar();
+        break;
+
+    case 'feedback/atualizar':
+        (new FeedbackController())->atualizar();
+        break;
+
+    case 'feedback/excluir':
+        (new FeedbackController())->excluir();
+        break;
+
+    case 'feedback/apagar':
+        (new FeedbackController())->apagarFoto();
+        break;
+
+    case 'feedback/apagar-todas':
+        (new FeedbackController())->apagarTodasFotos();
+        break;
+
+    case 'feedback/foto':
+        (new FeedbackController())->foto();
         break;
 
     default:
