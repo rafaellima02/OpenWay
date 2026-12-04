@@ -21,8 +21,10 @@ const TIPOS_FOTO = [
 define('BASE_URL', rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/'));
 
 // TODO: trocar pelos endereços reais quando essas telas existirem
-define('URL_INICIO', '#');
-define('URL_MAPA', '#');
+define('URL_INICIO', BASE_URL . '/index.php?pagina=inicio');
+define('URL_MAPA', BASE_URL . '/index.php?pagina=mapa');
+
+date_default_timezone_set('America/Recife');
 
 /**
  * Lê o arquivo .env (CHAVE=valor, uma por linha) e guarda em $_ENV.

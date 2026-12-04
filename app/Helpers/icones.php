@@ -17,6 +17,18 @@ function icone(string $nome, string $classe = ''): string
         'piso_tatil'  => '<g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/></g>',
         'outro'       => '<path d="M12 5v14M5 12h14"/>',
 
+                // Guia de acessibilidade do campus
+        'vaga_pcd'    => '<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M10 16.5V8h3a2.4 2.4 0 0 1 0 4.8h-3"/>',
+        'entrada'     => '<path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h8A1.5 1.5 0 0 1 16 4.5V21"/><path d="M3 21h18"/><path d="M12.5 12h.01"/>',
+        'porta_larga' => '<path d="M4 21V3h16v18"/><path d="M8.5 12h7M8.5 12l2-2M8.5 12l2 2M15.5 12l-2-2M15.5 12l-2 2"/>',
+        'bebedouro'   => '<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/>',
+        'descanso'    => '<path d="M4 8h16v4H4z"/><path d="M6 12v6M18 12v6"/><path d="M4 15h16"/>',
+        'ajuda'       => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8"/><path d="M12 17v.1"/>',
+        'mapa'        => '<path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/>',
+        'busca'       => '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+        'trajeto'     => '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+        'relogio'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+
         // Interface
         'alerta'      => '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/>',
         'check'       => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',

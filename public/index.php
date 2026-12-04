@@ -4,9 +4,8 @@ declare(strict_types=1);
 /**
  * Ponto de entrada do OpenWay.
  *
- * Rotas disponíveis:
- *   index.php?pagina=feedback/cadastro   -> tela de avaliação da rota
- *   index.php?pagina=feedback/salvar     -> recebe o envio do formulário (POST)
+ * As telas disponíveis ficam listadas em config/rotas.php.
+ * Exemplo: index.php?pagina=inicio
  */
 
 define('BASE_PATH', dirname(__DIR__));
@@ -32,19 +31,15 @@ session_start([
     'cookie_samesite' => 'Lax',
 ]);
 
-$pagina = is_string($_GET['pagina'] ?? null) ? $_GET['pagina'] : 'feedback/cadastro';
+$rotas  = require BASE_PATH . '/config/rotas.php';
+$pagina = is_string($_GET['pagina'] ?? null) ? $_GET['pagina'] : 'inicio';
 
-switch ($pagina) {
-    case 'feedback/cadastro':
-        (new FeedbackController())->cadastro();
-        break;
-
-    case 'feedback/salvar':
-        (new FeedbackController())->salvar();
-        break;
-
-    default:
-        http_response_code(404);
-        header('Content-Type: text/plain; charset=utf-8');
-        echo 'Página não encontrada.';
+if (!isset($rotas[$pagina])) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'Página não encontrada.';
+    exit;
 }
+
+[$controller, $metodo] = $rotas[$pagina];
+(new $controller())->$metodo();

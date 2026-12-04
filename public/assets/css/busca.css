@@ -1,0 +1,65 @@
+/* OpenWay - tela de busca de locais */
+
+.busca-topo {
+    display: grid;
+    gap: 14px;
+}
+
+.ini .busca-form {
+    width: min(100%, 560px);
+}
+
+.busca-resumo {
+    margin: 0;
+    color: var(--azul-texto);
+    font-weight: 600;
+}
+
+.busca-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.busca-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: #fff;
+    border: 2px solid var(--azul-borda);
+    border-radius: var(--raio);
+}
+
+.busca-icone {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+.busca-icone svg {
+    width: 24px;
+    height: 24px;
+}
+
+.busca-texto {
+    min-width: 0;
+}
+
+.busca-meta {
+    margin: 2px 0 0;
+    color: var(--azul-texto);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.busca-descricao {
+    margin: 6px 0 0;
+}

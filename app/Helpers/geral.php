@@ -23,3 +23,12 @@ function registrarErro(Throwable $erro): void
 
     @file_put_contents(BASE_PATH . '/storage/logs/erro.log', $linha, FILE_APPEND | LOCK_EX);
 }
+
+
+/**
+ * Monta o endereço de uma tela: url('mapa', ['categoria' => 'rampa'])
+ */
+function url(string $pagina, array $parametros = []): string
+{
+    return BASE_URL . '/index.php?' . http_build_query(['pagina' => $pagina] + $parametros);
+}

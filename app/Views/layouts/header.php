@@ -1,3 +1,4 @@
+<?php $layoutApp = ($layout ?? '') === 'app'; ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,9 +11,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/global.css">
+<?php if ($layoutApp): ?>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/menu.css">
+<?php endif; ?>
 <?php foreach (($css ?? []) as $arquivoCss): ?>
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/<?= e($arquivoCss) ?>">
 <?php endforeach; ?>
 </head>
-<body>
+<body<?= $layoutApp ? ' class="com-menu"' : '' ?>>
+<?php if ($layoutApp): ?>
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+<?php require BASE_PATH . '/app/Views/layouts/menu.php'; ?>
+<main id="conteudo" class="app-main">
+<?php else: ?>
 <main class="pagina">
+<?php endif; ?>
